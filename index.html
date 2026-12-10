@@ -1,36 +1,42 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <script>
-      if (location.protocol === 'file:' && !location.pathname.includes('/dist/')) {
-        location.replace('./dist/index.html');
-      }
-    </script>
-
-    <!-- Google tag (gtag.js), disabled for local file and localhost runs -->
-    <script>
-      const isLocalRuntime = location.protocol === 'file:' || ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
-      if (!isLocalRuntime) {
-        const gtagScript = document.createElement('script');
-        gtagScript.async = true;
-        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-CCYN6RV8HK';
-        document.head.appendChild(gtagScript);
-
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-CCYN6RV8HK');
-      }
-    </script>
-
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ORBITAL SMASH</title>
-    <meta name="description" content="Swing your way to victory in this high-octane orbital combat game." />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<html lang="en"><head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#080e19" />
+<meta name="description" content="Play the original Orbital Smash physics arcade game or jump into V2 on Spawn." />
+<link rel="icon" type="image/svg+xml" href="/editions/orbital-icon.svg" />
+<title>Orbital Smash · Choose your edition</title>
+<link rel="stylesheet" href="/src/editions.css" />
+</head><body>
+<main class="launcher">
+  <header class="intro">
+    <p class="eyebrow">PHYSICS ARCADE</p>
+    <h1>Orbital <em>Smash</em></h1>
+    <p>Swing the chain. Smash the swarm. Choose your edition.</p>
+  </header>
+  <section class="editions" aria-label="Game editions">
+    <a class="edition classic" href="./classic/" aria-labelledby="classic-action" aria-describedby="classic-copy">
+      <div class="art classic-art">
+        <img src="/editions/orbital-classic.jpg" alt="" width="1100" height="546" fetchpriority="high" />
+        <span aria-hidden="true">01 / ORIGINAL</span>
+      </div>
+      <div class="edition-copy">
+        <h2>Classic</h2>
+        <p id="classic-copy">The original browser game. Build momentum, swing your chain, and chase your high score.</p>
+        <span class="action" id="classic-action">Play Classic <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="edition v2" href="https://www.spawn.co/@theflying314/orbital-smash" target="_top" aria-labelledby="v2-action" aria-describedby="v2-copy">
+      <div class="art v2-art">
+        <img src="/editions/orbital-v2-front.jpg" alt="" width="919" height="1536" />
+        <span aria-hidden="true">02 / SPAWN</span>
+      </div>
+      <div class="edition-copy">
+        <h2>V2</h2>
+        <p id="v2-copy">The Spawn edition. Play the reimagined Orbital Smash on Spawn.</p>
+        <span class="action" id="v2-action">Play V2 on Spawn <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+  </section>
+</main>
+</body></html>

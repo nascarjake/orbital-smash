@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      if (location.protocol === 'file:' && !location.pathname.includes('/dist/')) {
+        location.replace('../dist/classic/index.html');
+      }
+    </script>
+
+    <!-- Google tag (gtag.js), disabled for local file and localhost runs -->
+    <script>
+      const isLocalRuntime = location.protocol === 'file:' || ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
+      if (!isLocalRuntime) {
+        const gtagScript = document.createElement('script');
+        gtagScript.async = true;
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-CCYN6RV8HK';
+        document.head.appendChild(gtagScript);
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-CCYN6RV8HK');
+      }
+    </script>
+
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/editions/orbital-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORBITAL SMASH</title>
+    <meta name="description" content="Swing your way to victory in this high-octane orbital combat game." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
